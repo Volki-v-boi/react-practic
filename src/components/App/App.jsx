@@ -2,6 +2,8 @@
 // import Balance from "../Balance/Balance";
 // import LangSwitcher from "../LangSwitcher/LangSwitcher";
 
+import Photos from "../Photos/Photos";
+
 export default function App() {
   // const lang = useSelector((state) => state.locale.lang);
   return (
@@ -12,6 +14,8 @@ export default function App() {
       <LangSwitcher />
       <p>Selected lang: {lang} </p> */}
       {/* ___________practic 2____________ */}
+
+      <Photos />
     </div>
   );
 }
