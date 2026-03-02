@@ -1,30 +1,29 @@
+import { FiSearch } from "react-icons/fi";
+import style from "./Form.module.css";
 import { useState } from "react";
 
-import PropTypes from "prop-types";
-
-Form.propTypes = {
-  onSubmit: PropTypes.func.isRequired,
-};
-
 export default function Form({ onSubmit }) {
-  const [value, setValue] = useState("");
+  const [word, setWord] = useState("");
   const handleSubmit = (e) => {
     e.preventDefault();
-    onSubmit(value);
-    setValue("");
+    onSubmit(word);
+    setWord("");
   };
+
   return (
-    <form onSubmit={handleSubmit}>
-      <button type="submit">Search</button>
+    <form className={style.form} onSubmit={handleSubmit}>
+      <button className={style.button} type="submit">
+        <FiSearch size="16px" />
+      </button>
 
       <input
-        type="text"
-        placeholder="What do yo want to search"
+        className={style.input}
+        placeholder="What do you want to write?"
         name="search"
-        value={value}
+        value={word}
         required
         autoFocus
-        onChange={(e) => setValue(e.target.value)}
+        onChange={(e) => setWord(e.target.value)}
       />
     </form>
   );
